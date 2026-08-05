@@ -1,0 +1,41 @@
+[project]
+name = "govmate"
+version = "0.1.0"
+description = "GovMate Africa backend - AI government-services caseworker"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["govmate"]
+exclude = ["*/migrations/*", "tests/*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "W", "C4"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"govmate/config/settings/*.py" = ["E501", "F401", "F403", "F405"]
+"*/tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["mypy_django_plugin.main:plugin"]
+check_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+files = ["govmate"]
+
+[tool.django-stubs]
+django_settings_module = "govmate.config.settings.dev"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "govmate.config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["govmate"]
+omit = ["govmate/config/*", "*/migrations/*"]

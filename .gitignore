@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+*.pem
+*.crt
+*.key
+
+# Django
+staticfiles/
+media/
+db.sqlite3
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
