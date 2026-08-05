@@ -1,7 +1,32 @@
 """Versioned API router for the v1 namespace."""
 
 from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+
+from govmate.agencies.views import AdminAgencyViewSet, AgencyViewSet
+from govmate.services.views import (
+    AdminCategoryViewSet,
+    AdminRequiredDocumentViewSet,
+    AdminServiceViewSet,
+    AdminStepViewSet,
+    ServiceViewSet,
+)
+
+public_router = DefaultRouter()
+public_router.register("services", ServiceViewSet, basename="service")
+public_router.register("agencies", AgencyViewSet, basename="agency")
+
+admin_router = DefaultRouter()
+admin_router.register("agencies", AdminAgencyViewSet, basename="admin-agency")
+admin_router.register("services", AdminServiceViewSet, basename="admin-service")
+admin_router.register("categories", AdminCategoryViewSet, basename="admin-category")
+admin_router.register("steps", AdminStepViewSet, basename="admin-step")
+admin_router.register(
+    "required-documents", AdminRequiredDocumentViewSet, basename="admin-required-document"
+)
 
 urlpatterns = [
     path("", include("govmate.accounts.urls")),
+    path("", include(public_router.urls)),
+    path("admin/", include(admin_router.urls)),
 ]

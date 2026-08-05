@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     # Local
     "govmate.core",
     "govmate.accounts",
+    "govmate.agencies",
+    "govmate.services",
     "govmate.api",
 ]
 

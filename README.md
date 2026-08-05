@@ -6,9 +6,9 @@ A Django REST backend on **CockroachDB** (vector + structured memory) with an
 agentic Bedrock assistant, grounded answers, citizen journeys, and bilingual
 (EN/FR) support.
 
-> Phase 1 status: project foundation (settings, CockroachDB connection, JWT auth
-> + roles, health checks, Docker, code-quality tools, pytest). See `docs/` for
-> the architecture package and roadmap.
+> Status: Phases 1–2 complete. Foundation + government service domain (agencies,
+> categories, services, steps, required documents), seed data, and admin CRUD.
+> See `docs/` for the architecture package and roadmap.
 
 ## Stack
 
@@ -37,6 +37,9 @@ python3.10 -m venv .venv
 cp .env.example .env
 DJANGO_SETTINGS_MODULE=govmate.config.settings.dev .venv/bin/python manage.py migrate
 
+# 3b. Seed clearly-labelled demo services (passport, birth certificate, business)
+DJANGO_SETTINGS_MODULE=govmate.config.settings.dev .venv/bin/python manage.py seed_demo_services
+
 # 4. Run + create an admin
 DJANGO_SETTINGS_MODULE=govmate.config.settings.dev .venv/bin/python manage.py runserver
 ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='ChangeMe#123' \
@@ -64,6 +67,11 @@ predictable envelope: `{"error": {"code", "message", "details"}}`.
 - `POST /auth/logout/` — blacklist the refresh token
 - `POST /auth/token/refresh/`
 - `GET/PATCH /auth/me/`
+- `GET /api/v1/services/` — active service catalogue (public), filters: `category`, `country`
+- `GET /api/v1/services/{slug}/` — detail incl. steps + required documents
+- `GET /api/v1/services/categories/` — service categories
+- `GET /api/v1/agencies/` — active agencies (public)
+- `/api/v1/admin/{agencies,services,categories,steps,required-documents}/` — admin CRUD (role `admin`)
 - `GET /health/` — liveness + DB readiness
 - `GET /api/schema/`, `GET /api/docs/` — OpenAPI (drf-spectacular)
 
@@ -71,9 +79,11 @@ predictable envelope: `{"error": {"code", "message", "details"}}`.
 
 See `.env.example`. Never commit a real `.env`.
 
-## Known limitations (Phase 1)
+## Known limitations (current)
 
-- No government-service, journey, document, knowledge, or agent code yet.
+- Government service data is clearly-labelled DEMO content; citizen-facing
+  values must be replaced with admin-approved content (Phase 4 knowledge layer).
+- No journey, document, knowledge, or agent code yet (Phases 3–6).
 - Local CockroachDB node is insecure; production must use CockroachDB Cloud + TLS.
 
 ## License
