@@ -6,9 +6,9 @@ A Django REST backend on **CockroachDB** (vector + structured memory) with an
 agentic Bedrock assistant, grounded answers, citizen journeys, and bilingual
 (EN/FR) support.
 
-> Status: Phases 1–2 complete. Foundation + government service domain (agencies,
-> categories, services, steps, required documents), seed data, and admin CRUD.
-> See `docs/` for the architecture package and roadmap.
+> Status: Phases 1–3 complete. Foundation, government service domain, and
+> citizen journeys (state machine, progress, next-step, cross-session
+> persistence, audit trail). See `docs/` for the architecture package.
 
 ## Stack
 
@@ -71,6 +71,10 @@ predictable envelope: `{"error": {"code", "message", "details"}}`.
 - `GET /api/v1/services/{slug}/` — detail incl. steps + required documents
 - `GET /api/v1/services/categories/` — service categories
 - `GET /api/v1/agencies/` — active agencies (public)
+- `POST /api/v1/journeys/` — start a journey (`{"service": "<slug>"}`)
+- `GET /api/v1/journeys/`, `GET /api/v1/journeys/{id}/` — list/detail (own journeys only)
+- `PATCH /api/v1/journeys/{id}/steps/{step_id}/` — update a step (`status`, `citizen_notes`)
+- `POST /api/v1/journeys/{id}/cancel/`
 - `/api/v1/admin/{agencies,services,categories,steps,required-documents}/` — admin CRUD (role `admin`)
 - `GET /health/` — liveness + DB readiness
 - `GET /api/schema/`, `GET /api/docs/` — OpenAPI (drf-spectacular)
@@ -83,7 +87,7 @@ See `.env.example`. Never commit a real `.env`.
 
 - Government service data is clearly-labelled DEMO content; citizen-facing
   values must be replaced with admin-approved content (Phase 4 knowledge layer).
-- No journey, document, knowledge, or agent code yet (Phases 3–6).
+- No document, knowledge, or agent code yet (Phases 4–6).
 - Local CockroachDB node is insecure; production must use CockroachDB Cloud + TLS.
 
 ## License

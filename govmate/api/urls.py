@@ -4,6 +4,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from govmate.agencies.views import AdminAgencyViewSet, AgencyViewSet
+from govmate.journeys.views import JourneyViewSet
 from govmate.services.views import (
     AdminCategoryViewSet,
     AdminRequiredDocumentViewSet,
@@ -15,6 +16,7 @@ from govmate.services.views import (
 public_router = DefaultRouter()
 public_router.register("services", ServiceViewSet, basename="service")
 public_router.register("agencies", AgencyViewSet, basename="agency")
+public_router.register("journeys", JourneyViewSet, basename="journey")
 
 admin_router = DefaultRouter()
 admin_router.register("agencies", AdminAgencyViewSet, basename="admin-agency")

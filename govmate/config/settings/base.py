@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "govmate.accounts",
     "govmate.agencies",
     "govmate.services",
+    "govmate.journeys",
     "govmate.api",
 ]
 
