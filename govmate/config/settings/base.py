@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "govmate.services",
     "govmate.journeys",
     "govmate.knowledge",
+    "govmate.documents",
     "govmate.api",
 ]
 
@@ -152,6 +153,14 @@ AWS_S3_BUCKET = os.environ.get("AWS_S3_BUCKET", "")
 BEDROCK_EMBEDDING_MODEL_ID = os.environ.get(
     "BEDROCK_EMBEDDING_MODEL_ID", "amazon.titan-embed-text-v2:0"
 )
+
+# Citizen documents ------------------------------------------------------------
+GOVMATE_MAX_DOCUMENT_BYTES = int(
+    os.environ.get("GOVMATE_MAX_DOCUMENT_BYTES", str(10 * 1024 * 1024))
+)
+GOVMATE_ALLOWED_DOCUMENT_EXTENSIONS = os.environ.get(
+    "GOVMATE_ALLOWED_DOCUMENT_EXTENSIONS", "pdf,jpg,jpeg,png,doc,docx"
+).split(",")
 
 # Structured logging ----------------------------------------------------------
 LOGGING = {

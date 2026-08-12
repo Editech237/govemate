@@ -104,22 +104,26 @@ def api_client():
 
 
 @pytest.fixture
-def auth_client(api_client, citizen):
+def auth_client(citizen):
     """APIClient with a logged-in citizen via JWT."""
 
+    from rest_framework.test import APIClient
     from rest_framework_simplejwt.tokens import RefreshToken
 
-    refresh = RefreshToken.for_user(citizen)
-    api_client.credentials(HTTP_AUTHORIZATION=f"Bearer {refresh.access_token}")
-    return api_client
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {RefreshToken.for_user(citizen).access_token}")
+    return client
 
 
 @pytest.fixture
-def auth_admin_client(api_client, admin_user):
+def auth_admin_client(admin_user):
     """APIClient with a logged-in content administrator via JWT."""
 
+    from rest_framework.test import APIClient
     from rest_framework_simplejwt.tokens import RefreshToken
 
-    refresh = RefreshToken.for_user(admin_user)
-    api_client.credentials(HTTP_AUTHORIZATION=f"Bearer {refresh.access_token}")
-    return api_client
+    client = APIClient()
+    client.credentials(
+        HTTP_AUTHORIZATION=f"Bearer {RefreshToken.for_user(admin_user).access_token}"
+    )
+    return client

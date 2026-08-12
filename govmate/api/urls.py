@@ -4,6 +4,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from govmate.agencies.views import AdminAgencyViewSet, AgencyViewSet
+from govmate.documents.views import AdminDocumentViewSet, DocumentViewSet
 from govmate.journeys.views import JourneyViewSet
 from govmate.knowledge.views import AdminKnowledgeSourceViewSet
 from govmate.services.views import (
@@ -18,6 +19,7 @@ public_router = DefaultRouter()
 public_router.register("services", ServiceViewSet, basename="service")
 public_router.register("agencies", AgencyViewSet, basename="agency")
 public_router.register("journeys", JourneyViewSet, basename="journey")
+public_router.register("documents", DocumentViewSet, basename="document")
 
 admin_router = DefaultRouter()
 admin_router.register("agencies", AdminAgencyViewSet, basename="admin-agency")
@@ -28,6 +30,7 @@ admin_router.register(
     "required-documents", AdminRequiredDocumentViewSet, basename="admin-required-document"
 )
 admin_router.register("knowledge", AdminKnowledgeSourceViewSet, basename="admin-knowledge")
+admin_router.register("documents", AdminDocumentViewSet, basename="admin-document")
 
 urlpatterns = [
     path("", include("govmate.accounts.urls")),
