@@ -5,6 +5,7 @@ Secrets and environment-specific values are read from environment variables
 Never commit secrets.
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
@@ -41,6 +42,7 @@ INSTALLED_APPS = [
     "govmate.agencies",
     "govmate.services",
     "govmate.journeys",
+    "govmate.knowledge",
     "govmate.api",
 ]
 
@@ -136,6 +138,20 @@ SPECTACULAR_SETTINGS = {
 GOVMATE_COUNTRY = "CM"
 GOVMATE_SUPPORTED_LANGUAGES = ["en", "fr"]
 GOVMATE_DEFAULT_LANGUAGE = "en"
+
+# Knowledge / vector retrieval -------------------------------------------------
+# Embedding backend: "hash" (deterministic, works without AWS) or "bedrock".
+GOVMATE_EMBEDDING_BACKEND = env_bool("GOVMATE_EMBEDDING_BEDROCK", False) and "bedrock" or "hash"
+GOVMATE_EMBEDDING_DIM = int(os.environ.get("GOVMATE_EMBEDDING_DIM", "1024"))
+GOVMATE_LOCAL_STORAGE_DIR = BASE_DIR / "local_storage"
+# Storage backend: "local" or "s3".
+GOVMATE_STORAGE_BACKEND = os.environ.get("GOVMATE_STORAGE_BACKEND", "local")
+# Optional AWS configuration (only used with "bedrock" / "s3" backends).
+AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
+AWS_S3_BUCKET = os.environ.get("AWS_S3_BUCKET", "")
+BEDROCK_EMBEDDING_MODEL_ID = os.environ.get(
+    "BEDROCK_EMBEDDING_MODEL_ID", "amazon.titan-embed-text-v2:0"
+)
 
 # Structured logging ----------------------------------------------------------
 LOGGING = {

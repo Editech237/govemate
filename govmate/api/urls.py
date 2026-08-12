@@ -5,6 +5,7 @@ from rest_framework.routers import DefaultRouter
 
 from govmate.agencies.views import AdminAgencyViewSet, AgencyViewSet
 from govmate.journeys.views import JourneyViewSet
+from govmate.knowledge.views import AdminKnowledgeSourceViewSet
 from govmate.services.views import (
     AdminCategoryViewSet,
     AdminRequiredDocumentViewSet,
@@ -26,9 +27,11 @@ admin_router.register("steps", AdminStepViewSet, basename="admin-step")
 admin_router.register(
     "required-documents", AdminRequiredDocumentViewSet, basename="admin-required-document"
 )
+admin_router.register("knowledge", AdminKnowledgeSourceViewSet, basename="admin-knowledge")
 
 urlpatterns = [
     path("", include("govmate.accounts.urls")),
+    path("", include("govmate.knowledge.urls")),
     path("", include(public_router.urls)),
     path("admin/", include(admin_router.urls)),
 ]
