@@ -48,7 +48,7 @@ def _extract_text(source: KnowledgeSource) -> str:
         return data.decode("utf-8", errors="ignore")
 
     if source.official_source_url:
-        import requests  # type: ignore[import-untyped]
+        import requests
 
         response = requests.get(source.official_source_url, timeout=20)
         response.raise_for_status()

@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "govmate.journeys",
     "govmate.knowledge",
     "govmate.documents",
+    "govmate.assistant",
     "govmate.api",
 ]
 
@@ -161,6 +162,14 @@ GOVMATE_MAX_DOCUMENT_BYTES = int(
 GOVMATE_ALLOWED_DOCUMENT_EXTENSIONS = os.environ.get(
     "GOVMATE_ALLOWED_DOCUMENT_EXTENSIONS", "pdf,jpg,jpeg,png,doc,docx"
 ).split(",")
+
+# Assistant / agent ---------------------------------------------------------
+# Generator: "template" (deterministic, works without AWS) or "bedrock".
+GOVMATE_AGENT_BACKEND = env_bool("GOVMATE_AGENT_BEDROCK", False) and "bedrock" or "template"
+GOVMATE_SEARCH_TOP_K = int(os.environ.get("GOVMATE_SEARCH_TOP_K", "4"))
+BEDROCK_AGENT_MODEL_ID = os.environ.get(
+    "BEDROCK_AGENT_MODEL_ID", "anthropic.claude-sonnet-4-20250514"
+)
 
 # Structured logging ----------------------------------------------------------
 LOGGING = {

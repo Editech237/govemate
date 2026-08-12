@@ -27,6 +27,10 @@ warn_unused_ignores = true
 ignore_missing_imports = true
 files = ["govmate"]
 
+[[tool.mypy.overrides]]
+module = ["requests"]
+ignore_missing_imports = true
+
 [tool.django-stubs]
 django_settings_module = "govmate.config.settings.dev"
 

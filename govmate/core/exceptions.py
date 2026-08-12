@@ -38,7 +38,9 @@ def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Any:
             return _envelope_response(exc.code, exc.message, exc.status_code, exc.details)
         return None  # let the 500 handler deal with it
 
-    code = getattr(exc, "default_code", "error")
+    code = getattr(exc, "default_code", None)
+    if not code or code == "error":
+        code = _code_for_status(response.status_code)
     detail = response.data
 
     if code == "invalid" and isinstance(detail, dict):
@@ -60,6 +62,18 @@ def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Any:
         response.status_code,
         details,
     )
+
+
+def _code_for_status(status_code: int) -> str:
+    """Fallback envelope code when an exception carries no ``default_code``."""
+    return {
+        400: "BAD_REQUEST",
+        401: "NOT_AUTHENTICATED",
+        403: "PERMISSION_DENIED",
+        404: "NOT_FOUND",
+        405: "METHOD_NOT_ALLOWED",
+        429: "THROTTLED",
+    }.get(status_code, "ERROR")
 
 
 def _envelope_response(
