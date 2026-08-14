@@ -18,3 +18,9 @@ DATABASES["default"].update(
 )
 
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
+    "chat": "10000/hour",
+    "uploads": "10000/hour",
+    "anon": "10000/hour",
+}

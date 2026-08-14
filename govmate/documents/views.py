@@ -49,6 +49,10 @@ class DocumentViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(status=doc_status)
         return queryset
 
+    def initial(self, request, *args, **kwargs):
+        self.throttle_scope = "uploads" if self.action == "create" else None
+        super().initial(request, *args, **kwargs)
+
     def create(self, request, *args, **kwargs):
         serializer = DocumentUploadSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

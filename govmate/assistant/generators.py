@@ -36,7 +36,13 @@ def _citation(source: dict[str, Any], relevance: float | None) -> dict[str, Any]
 class TemplateGenerator:
     """Deterministic, extractive answer assembly (no external model)."""
 
-    def generate(self, question: str, chunks: list[dict[str, Any]], journey) -> dict[str, Any]:
+    def generate(
+        self,
+        question: str,
+        chunks: list[dict[str, Any]],
+        journey,
+        extra_context: list[str] | None = None,
+    ) -> dict[str, Any]:
         lines: list[str] = [DEMO_DISCLAIMER, ""]
 
         if chunks:
@@ -51,6 +57,13 @@ class TemplateGenerator:
         journey_advice = _journey_advice(journey)
         if journey_advice:
             lines.append(journey_advice)
+            lines.append("")
+
+        if extra_context:
+            lines.append("Relevant context for this turn:")
+            for block in extra_context:
+                if block.strip():
+                    lines.append(f"- {block.strip()}")
             lines.append("")
 
         citations = [_citation(r["source"], r.get("relevance")) for r in chunks]
@@ -87,13 +100,19 @@ class BedrockGenerator:
     def __init__(self, model_id: str | None = None) -> None:
         self.model_id = model_id or settings.BEDROCK_AGENT_MODEL_ID
 
-    def generate(self, question: str, chunks: list[dict[str, Any]], journey) -> dict[str, Any]:
+    def generate(
+        self,
+        question: str,
+        chunks: list[dict[str, Any]],
+        journey,
+        extra_context: list[str] | None = None,
+    ) -> dict[str, Any]:
         import json
 
         import boto3  # local import: only needed when this backend is selected
 
         if not chunks:
-            return TemplateGenerator().generate(question, chunks, journey)
+            return TemplateGenerator().generate(question, chunks, journey, extra_context)
 
         context_blocks = []
         for index, result in enumerate(chunks, start=1):
@@ -112,6 +131,10 @@ class BedrockGenerator:
             "answer concise and in the citizen's language."
         )
         user_prompt = f"Question: {question}\n\nContext:\n{context}"
+        if extra_context:
+            user_prompt += "\n\nAdditional context:\n" + "\n".join(
+                f"- {b}" for b in extra_context if b.strip()
+            )
 
         client = boto3.client("bedrock-runtime", region_name=settings.AWS_REGION)
         payload = json.dumps(

@@ -1,0 +1,53 @@
+graph TB
+    subgraph Clients
+        C1[Citizen Web / Mobile<br/>EN / FR]
+        C2[MCP Client<br/>Claude Desktop / IDE]
+    end
+
+    subgraph API[GovMate API - Django]
+        R[REST /api/v1<br/>JWT auth + throttling]
+        A[Agent orchestrator<br/>ask_question]
+        T[Tool registry<br/>11 tools]
+        M[Memory save/recall]
+        S[SSE streaming]
+    end
+
+    subgraph Domain
+        SV[Services & Agencies]
+        J[Citizen Journeys<br/>state machine]
+        D[Documents<br/>upload/review]
+        K[Knowledge<br/>sources/chunks]
+    end
+
+    subgraph Retrieval
+        EMB[Embedding backend<br/>hash or Bedrock]
+        VEC[Vector search<br/>approved chunks]
+    end
+
+    subgraph Storage
+        DB[(CockroachDB<br/>SQL + vectors)]
+        OBJ[(Object store<br/>S3 / local)]
+    end
+
+    subgraph Gen
+        GEN[Answer generator<br/>template or Claude]
+    end
+
+    C1 -->|REST/SSE| R
+    C2 -->|MCP stdio| T
+    R --> A
+    A --> T
+    A --> M
+    A --> GEN
+    T --> K
+    T --> J
+    T --> D
+    K --> VEC --> EMB
+    D --> OBJ
+    K --> OBJ
+    SV --> DB
+    J --> DB
+    D --> DB
+    K --> DB
+    M --> DB
+    A --> DB

@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements/dev.txt
+      - name: Ruff lint
+        run: ruff check govmate tests
+      - name: Ruff format check
+        run: ruff format --check govmate tests
+      - name: Mypy typecheck
+        run: mypy govmate
+      - name: Django system check
+        run: python manage.py check --settings=govmate.config.settings.dev
+
+  test:
+    name: Tests (CockroachDB)
+    runs-on: ubuntu-latest
+    services:
+      cockroach:
+        image: cockroachdb/cockroach:v24.1.2
+        ports:
+          - 26257:26257
+        options: >-
+          --health-cmd "true"
+          --entrypoint /bin/sh
+          cockroach start-single-node --insecure --listen-addr=0.0.0.0:26257
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements/dev.txt
+      - name: Wait for CockroachDB
+        run: |
+          for i in $(seq 1 30); do
+            if .venv/bin/python -c "import psycopg2" 2>/dev/null; then
+              python - <<'PY'
+import time, psycopg2
+for _ in range(30):
+    try:
+        psycopg2.connect(host="localhost", port=26257, user="root").close()
+        print("cockroach ready")
+        break
+    except Exception:
+        time.sleep(1)
+else:
+    raise SystemExit("cockroach not ready")
+PY
+              break
+            fi
+            sleep 2
+          done
+      - name: Create test databases
+        run: |
+          python - <<'PY'
+import psycopg2, time
+for _ in range(30):
+    try:
+        con = psycopg2.connect(host="localhost", port=26257, user="root")
+        con.autocommit = True
+        cur = con.cursor()
+        cur.execute("CREATE DATABASE IF NOT EXISTS govmate")
+        cur.execute("CREATE DATABASE IF NOT EXISTS govmate_test")
+        con.close()
+        break
+    except Exception:
+        time.sleep(1)
+PY
+      - name: Migrate
+        run: python manage.py migrate --settings=govmate.config.settings.dev
+      - name: Run pytest
+        run: pytest -v
+      - name: Upload coverage
+        if: always()
+        run: echo "Coverage report available under govmate/coverage"

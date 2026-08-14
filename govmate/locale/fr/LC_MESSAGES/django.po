@@ -1,0 +1,393 @@
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: fr"
+
+
+msgid "email address"
+msgstr "adresse e-mail"
+
+
+msgid "phone number"
+msgstr "numéro de téléphone"
+
+
+msgid "country"
+msgstr "pays"
+
+
+msgid "region"
+msgstr "région"
+
+
+msgid "preferred language"
+msgstr "langue préférée"
+
+
+msgid "role"
+msgstr "rôle"
+
+
+msgid "Citizen"
+msgstr "Citoyen"
+
+
+msgid "Government Content Administrator"
+msgstr "Administrateur de contenu gouvernemental"
+
+
+msgid "slug"
+msgstr "slug"
+
+
+msgid "name (EN)"
+msgstr "nom (EN)"
+
+
+msgid "name (FR)"
+msgstr "nom (FR)"
+
+
+msgid "position"
+msgstr "position"
+
+
+msgid "active"
+msgstr "actif"
+
+
+msgid "agency"
+msgstr "agence"
+
+
+msgid "category"
+msgstr "catégorie"
+
+
+msgid "name"
+msgstr "nom"
+
+
+msgid "short description"
+msgstr "description courte"
+
+
+msgid "full description"
+msgstr "description complète"
+
+
+msgid "eligibility summary"
+msgstr "résumé d'éligibilité"
+
+
+msgid "estimated processing time text"
+msgstr "temps de traitement estimé"
+
+
+msgid "official service URL"
+msgstr "URL du service officiel"
+
+
+msgid "demo data"
+msgstr "données de démonstration"
+
+
+msgid "help text"
+msgstr "aide"
+
+
+msgid "version"
+msgstr "version"
+
+
+msgid "last verified at"
+msgstr "dernière vérification"
+
+
+msgid "verified by"
+msgstr "vérifié par"
+
+
+msgid "service step"
+msgstr "étape de service"
+
+
+msgid "service steps"
+msgstr "étapes de service"
+
+
+msgid "title"
+msgstr "titre"
+
+
+msgid "instructions"
+msgstr "instructions"
+
+
+msgid "completion guidance"
+msgstr "orientations de complétion"
+
+
+msgid "mandatory"
+msgstr "obligatoire"
+
+
+msgid "description"
+msgstr "description"
+
+
+msgid "accepted file types"
+msgstr "types de fichiers acceptés"
+
+
+msgid "validation notes"
+msgstr "notes de validation"
+
+
+msgid "required document type"
+msgstr "type de document requis"
+
+
+msgid "required document types"
+msgstr "types de documents requis"
+
+
+msgid "PDF document"
+msgstr "document PDF"
+
+
+msgid "Official web page"
+msgstr "page web officielle"
+
+
+msgid "Plain text"
+msgstr "texte brut"
+
+
+msgid "pending"
+msgstr "en attente"
+
+
+msgid "under review"
+msgstr "en cours d'examen"
+
+
+msgid "approved"
+msgstr "approuvé"
+
+
+msgid "rejected"
+msgstr "rejeté"
+
+
+msgid "inactive"
+msgstr "inactif"
+
+
+msgid "source type"
+msgstr "type de source"
+
+
+msgid "official source URL"
+msgstr "URL de la source officielle"
+
+
+msgid "content text"
+msgstr "texte de contenu"
+
+
+msgid "Paste text directly instead of uploading a file or URL."
+msgstr "Collez du texte directement au lieu de télécharger un fichier ou une URL."
+
+
+msgid "S3 object key"
+msgstr "clé S3"
+
+
+msgid "language"
+msgstr "langue"
+
+
+msgid "publication date"
+msgstr "date de publication"
+
+
+msgid "effective date"
+msgstr "date d'effet"
+
+
+msgid "expiration date"
+msgstr "date d'expiration"
+
+
+msgid "verification status"
+msgstr "statut de vérification"
+
+
+msgid "checksum"
+msgstr "empreinte checksum"
+
+
+msgid "uploaded by"
+msgstr "téléversé par"
+
+
+msgid "ingestion errors"
+msgstr "erreurs d'ingestion"
+
+
+msgid "knowledge source"
+msgstr "source de connaissances"
+
+
+msgid "knowledge sources"
+msgstr "sources de connaissances"
+
+
+msgid "knowledge chunk"
+msgstr "fragment de connaissances"
+
+
+msgid "knowledge chunks"
+msgstr "fragments de connaissances"
+
+
+msgid "chunk position"
+msgstr "position du fragment"
+
+
+msgid "metadata"
+msgstr "métadonnées"
+
+
+msgid "user"
+msgstr "utilisateur"
+
+
+msgid "journey"
+msgstr "parcours"
+
+
+msgid "conversation"
+msgstr "conversation"
+
+
+msgid "conversations"
+msgstr "conversations"
+
+
+msgid "content"
+msgstr "contenu"
+
+
+msgid "citations"
+msgstr "citations"
+
+
+msgid "conversation message"
+msgstr "message de conversation"
+
+
+msgid "conversation messages"
+msgstr "messages de conversation"
+
+
+msgid "User"
+msgstr "Utilisateur"
+
+
+msgid "Assistant"
+msgstr "Assistant"
+
+
+msgid "journey event"
+msgstr "événement de voyage"
+
+
+msgid "journey events"
+msgstr "événements de voyage"
+
+
+msgid "event type"
+msgstr "type d'événement"
+
+
+msgid "detail"
+msgstr "détail"
+
+
+msgid "Not started"
+msgstr "Non commencé"
+
+
+msgid "In progress"
+msgstr "En cours"
+
+
+msgid "Blocked"
+msgstr "Bloqué"
+
+
+msgid "Completed"
+msgstr "Terminé"
+
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+
+msgid "service"
+msgstr "service"
+
+
+msgid "status"
+msgstr "statut"
+
+
+msgid "current step"
+msgstr "étape actuelle"
+
+
+msgid "progress"
+msgstr "progression"
+
+
+msgid "started at"
+msgstr "commencé le"
+
+
+msgid "completed at"
+msgstr "terminé le"
+
+
+msgid "citizen journey"
+msgstr "parcours citoyen"
+
+
+msgid "citizen journeys"
+msgstr "parcours citoyens"
+
+
+msgid "journey step progress"
+msgstr "progression de l'étape du voyage"
+
+
+msgid "journey step progress records"
+msgstr "enregistrements de progression d'étape de voyage"
+
+
+msgid "official website"
+msgstr "site web officiel"
+
+
+msgid "government agency"
+msgstr "agence gouvernementale"
+
+
+msgid "government agencies"
+msgstr "agences gouvernementales"
+
+
+msgid "time zone"
+msgstr "fuseau horaire"

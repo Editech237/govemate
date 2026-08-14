@@ -145,10 +145,12 @@ def test_ask_persists_messages_and_citations(auth_client, citizen, service_facto
     assert len(body["citations"]) >= 1
 
     conversation = Conversation.objects.get(id=conv["id"])
-    assert conversation.messages.count() == 2
-    user_msg, assistant_msg = list(conversation.messages.all())
-    assert user_msg.role == "user"
-    assert assistant_msg.role == "assistant"
+    roles = {msg.role for msg in conversation.messages.all()}
+    assert {"user", "assistant", "tool"} <= roles
+    user_msg = conversation.messages.filter(role="user").first()
+    assistant_msg = conversation.messages.filter(role="assistant").first()
+    assert user_msg is not None and user_msg.role == "user"
+    assert assistant_msg is not None and assistant_msg.role == "assistant"
 
 
 def test_ask_requires_auth(api_client):

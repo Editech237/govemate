@@ -104,6 +104,10 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+LOCALE_PATHS = [
+    BASE_DIR / "govmate" / "locale",
+]
+
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -119,6 +123,14 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "govmate.core.exceptions.api_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.ScopedRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "chat": os.environ.get("GOVMATE_THROTTLE_CHAT", "60/hour"),
+        "uploads": os.environ.get("GOVMATE_THROTTLE_UPLOADS", "30/hour"),
+        "anon": os.environ.get("GOVMATE_THROTTLE_ANON", "20/hour"),
+    },
 }
 
 SIMPLE_JWT = {
